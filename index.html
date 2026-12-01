@@ -165,53 +165,20 @@
     <!-- ================= CERTIFICATES SECTION ================= -->
     <section id="certificates" class="py-20 bg-slate-50 dark:bg-gray-900 transition-colors duration-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-                <div class="text-center md:text-left">
-                    <p class="text-sm font-semibold text-sky-600 dark:text-sky-400 tracking-wide mb-2">
-                        Pencapaian &amp; Kredensial
-                    </p>
-                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
-                        Sertifikat
-                    </h2>
-                    <p class="text-slate-600 dark:text-gray-400 mt-3 max-w-2xl">
-                        Dokumentasi pelatihan, kursus, dan sertifikasi kompetensi di bidang sistem informasi dan pengembangan teknologi.
-                    </p>
-                </div>
-
-                <div class="flex flex-wrap items-center justify-center md:justify-end gap-3 shrink-0">
-                    <button type="button" id="export-certificates-btn" class="hidden inline-flex items-center justify-center gap-2 border border-slate-300 hover:border-slate-400 text-slate-700 hover:text-slate-900 dark:border-gray-700 dark:hover:border-gray-500 dark:text-gray-300 dark:hover:text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
-                        <span id="export-certificates-label">Salin Data Sertifikat</span>
-                    </button>
-                    <button type="button" id="open-certificate-modal-btn" class="inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors shadow-lg shadow-orange-500/20 whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
-                        </svg>
-                        <span>Tambah Sertifikat</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Empty State -->
-            <div id="certificates-empty" class="bg-white dark:bg-gray-800/70 border border-dashed border-slate-300 dark:border-gray-700 rounded-2xl p-10 sm:p-14 text-center max-w-3xl mx-auto">
-                <div class="w-14 h-14 bg-sky-50 dark:bg-gray-700/80 text-sky-600 dark:text-sky-400 rounded-xl flex items-center justify-center mx-auto mb-5">
-                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                    </svg>
-                </div>
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Belum Ada Sertifikat yang Ditampilkan</h3>
-                <p class="text-slate-600 dark:text-gray-400 text-sm sm:text-base max-w-lg mx-auto mb-6 leading-relaxed">
-                    Tambahkan sertifikat pelatihan, seminar, atau kompetensi Anda beserta gambar dan tautan verifikasinya melalui tombol di bawah ini.
+            <div class="text-center mb-12">
+                <p class="text-sm font-semibold text-sky-600 dark:text-sky-400 tracking-wide mb-2">
+                    Pencapaian &amp; Kredensial
                 </p>
-                <button type="button" id="empty-add-certificate-btn" class="inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-xl text-sm font-semibold transition-colors shadow-lg shadow-orange-500/20 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
-                    </svg>
-                    <span>Tambah Sertifikat Pertama</span>
-                </button>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mb-4">
+                    Sertifikat
+                </h2>
+                <p class="text-slate-600 dark:text-gray-400 max-w-2xl mx-auto">
+                    Dokumentasi pelatihan, kursus, dan sertifikasi kompetensi yang telah saya peroleh.
+                </p>
             </div>
 
             <!-- Certificates Grid -->
-            <div id="certificates-grid" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+            <div id="certificates-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
         </div>
     </section>
 
@@ -411,59 +378,6 @@
         </div>
     </footer>
 
-    <!-- ================= MODAL TAMBAH SERTIFIKAT ================= -->
-    <div id="certificate-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
-        <div class="bg-white dark:bg-gray-900 border border-slate-200 dark:border-gray-700 rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden">
-            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-gray-800">
-                <h3 id="cert-modal-title" class="text-lg font-bold text-slate-900 dark:text-white">Tambah Sertifikat</h3>
-                <button type="button" id="close-certificate-modal-btn" aria-label="Tutup modal tambah sertifikat" class="p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-800 transition-colors">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                    </svg>
-                </button>
-            </div>
-
-            <form id="certificate-form" class="p-6 space-y-4" novalidate>
-                <div>
-                    <label for="cert-title" class="block text-sm font-medium text-slate-700 dark:text-gray-300 mb-1.5">Nama Sertifikat</label>
-                    <input type="text" id="cert-title" required placeholder="Contoh: Dasar Analisis Sistem &amp; Basis Data" class="w-full bg-slate-50 dark:bg-gray-800 border border-slate-300 dark:border-gray-700 focus:border-sky-500 dark:focus:border-sky-400 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-500 text-sm outline-none transition-colors">
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label for="cert-issuer" class="block text-sm font-medium text-slate-700 dark:text-gray-300 mb-1.5">Penerbit / Lembaga</label>
-                        <input type="text" id="cert-issuer" required placeholder="Contoh: Dicoding / Kampus" class="w-full bg-slate-50 dark:bg-gray-800 border border-slate-300 dark:border-gray-700 focus:border-sky-500 dark:focus:border-sky-400 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-500 text-sm outline-none transition-colors">
-                    </div>
-                    <div>
-                        <label for="cert-date" class="block text-sm font-medium text-slate-700 dark:text-gray-300 mb-1.5">Bulan / Tahun</label>
-                        <input type="text" id="cert-date" required placeholder="Contoh: Mei 2026" class="w-full bg-slate-50 dark:bg-gray-800 border border-slate-300 dark:border-gray-700 focus:border-sky-500 dark:focus:border-sky-400 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-500 text-sm outline-none transition-colors">
-                    </div>
-                </div>
-
-                <div>
-                    <label for="cert-url" class="block text-sm font-medium text-slate-700 dark:text-gray-300 mb-1.5">Tautan Kredensial <span class="text-slate-400 font-normal">(opsional)</span></label>
-                    <input type="url" id="cert-url" placeholder="https://..." class="w-full bg-slate-50 dark:bg-gray-800 border border-slate-300 dark:border-gray-700 focus:border-sky-500 dark:focus:border-sky-400 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-500 text-sm outline-none transition-colors">
-                </div>
-
-                <div>
-                    <label for="cert-image-file" class="block text-sm font-medium text-slate-700 dark:text-gray-300 mb-1.5">Gambar Sertifikat <span class="text-slate-400 font-normal">(opsional, PNG/JPG)</span></label>
-                    <input type="file" id="cert-image-file" accept="image/*" class="block w-full text-sm text-slate-600 dark:text-gray-300 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-sky-50 file:text-sky-700 hover:file:bg-sky-100 dark:file:bg-gray-800 dark:file:text-sky-400 dark:hover:file:bg-gray-700 cursor-pointer">
-                </div>
-
-                <p id="cert-form-error" class="hidden text-sm text-orange-600 dark:text-orange-400 font-medium" role="alert"></p>
-
-                <div class="flex items-center justify-end gap-3 pt-2">
-                    <button type="button" id="cancel-certificate-modal-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-gray-300 dark:hover:text-white dark:hover:bg-gray-800 transition-colors">
-                        Batal
-                    </button>
-                    <button type="submit" class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2.5 rounded-xl text-sm font-semibold transition-colors shadow-lg shadow-orange-500/20">
-                        Simpan Sertifikat
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-
     <!-- ================= LIGHTBOX DETAIL SERTIFIKAT ================= -->
     <div id="certificate-lightbox" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
         <div class="bg-white dark:bg-gray-900 border border-slate-200 dark:border-gray-700 rounded-2xl w-full max-w-3xl shadow-2xl overflow-hidden">
@@ -647,21 +561,8 @@
                 image: 'certificates/pkl.jpeg'
             }
         ];
-        const CERT_STORAGE_KEY = 'portfolio_certificates_v1';
 
-        const certificatesEmpty = document.getElementById('certificates-empty');
         const certificatesGrid = document.getElementById('certificates-grid');
-        const exportCertBtn = document.getElementById('export-certificates-btn');
-        const exportCertLabel = document.getElementById('export-certificates-label');
-        const openCertModalBtn = document.getElementById('open-certificate-modal-btn');
-        const emptyAddCertBtn = document.getElementById('empty-add-certificate-btn');
-        const certModal = document.getElementById('certificate-modal');
-        const closeCertModalBtn = document.getElementById('close-certificate-modal-btn');
-        const cancelCertModalBtn = document.getElementById('cancel-certificate-modal-btn');
-        const certForm = document.getElementById('certificate-form');
-        const certFormError = document.getElementById('cert-form-error');
-        const certImageInput = document.getElementById('cert-image-file');
-
         const certLightbox = document.getElementById('certificate-lightbox');
         const closeLightboxBtn = document.getElementById('close-lightbox-btn');
         const lightboxTitle = document.getElementById('lightbox-title');
@@ -678,59 +579,6 @@
                 return false;
             }
         };
-
-        const loadStoredCertificates = () => {
-            try {
-                const raw = localStorage.getItem(CERT_STORAGE_KEY);
-                const parsed = raw ? JSON.parse(raw) : [];
-                return Array.isArray(parsed) ? parsed : [];
-            } catch {
-                return [];
-            }
-        };
-
-        const saveStoredCertificates = (items) => {
-            try {
-                localStorage.setItem(CERT_STORAGE_KEY, JSON.stringify(items));
-                return true;
-            } catch {
-                return false;
-            }
-        };
-
-        const compressImageToDataUrl = (file) => new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onload = () => {
-                const img = new Image();
-                img.onload = () => {
-                    const maxDim = 1000;
-                    let { width, height } = img;
-                    if (width > maxDim || height > maxDim) {
-                        if (width >= height) {
-                            height = Math.round((height * maxDim) / width);
-                            width = maxDim;
-                        } else {
-                            width = Math.round((width * maxDim) / height);
-                            height = maxDim;
-                        }
-                    }
-                    const canvas = document.createElement('canvas');
-                    canvas.width = width;
-                    canvas.height = height;
-                    const ctx = canvas.getContext('2d');
-                    if (!ctx) {
-                        resolve(String(reader.result));
-                        return;
-                    }
-                    ctx.drawImage(img, 0, 0, width, height);
-                    resolve(canvas.toDataURL('image/jpeg', 0.82));
-                };
-                img.onerror = () => reject(new Error('Gambar tidak valid'));
-                img.src = String(reader.result);
-            };
-            reader.onerror = () => reject(new Error('Gagal membaca file'));
-            reader.readAsDataURL(file);
-        });
 
         const createFallbackGraphic = (title, issuer) => {
             const wrapper = document.createElement('div');
@@ -790,27 +638,10 @@
         };
 
         const renderCertificates = () => {
-            if (!certificatesEmpty || !certificatesGrid || !exportCertBtn) return;
-            const stored = loadStoredCertificates();
-            const allCerts = [
-                ...DEFAULT_CERTIFICATES.map((item) => ({ ...item, isDefault: true })),
-                ...stored.map((item) => ({ ...item, isDefault: false }))
-            ];
-
+            if (!certificatesGrid) return;
             certificatesGrid.innerHTML = '';
 
-            if (allCerts.length === 0) {
-                certificatesEmpty.classList.remove('hidden');
-                certificatesGrid.classList.add('hidden');
-                exportCertBtn.classList.add('hidden');
-                return;
-            }
-
-            certificatesEmpty.classList.add('hidden');
-            certificatesGrid.classList.remove('hidden');
-            exportCertBtn.classList.toggle('hidden', stored.length === 0);
-
-            allCerts.forEach((cert) => {
+            DEFAULT_CERTIFICATES.forEach((cert) => {
                 const card = document.createElement('article');
                 card.className = 'bg-white dark:bg-gray-800 rounded-2xl border border-slate-200 dark:border-gray-700/80 overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-xl transition-all duration-200 flex flex-col';
 
@@ -861,15 +692,12 @@
                 const actions = document.createElement('div');
                 actions.className = 'flex items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-gray-700/70';
 
-                const leftActions = document.createElement('div');
-                leftActions.className = 'flex items-center gap-3';
-
                 const detailBtn = document.createElement('button');
                 detailBtn.type = 'button';
                 detailBtn.className = 'text-sm font-semibold text-sky-600 hover:text-sky-700 dark:text-sky-400 dark:hover:text-sky-300 transition-colors whitespace-nowrap';
                 detailBtn.textContent = 'Lihat Detail';
                 detailBtn.addEventListener('click', () => openLightbox(cert));
-                leftActions.appendChild(detailBtn);
+                actions.appendChild(detailBtn);
 
                 if (isSafeHttpUrl(cert.credentialUrl)) {
                     const verifyLink = document.createElement('a');
@@ -878,22 +706,7 @@
                     verifyLink.rel = 'noopener noreferrer';
                     verifyLink.className = 'text-sm font-semibold text-slate-600 hover:text-slate-900 dark:text-gray-300 dark:hover:text-white transition-colors whitespace-nowrap';
                     verifyLink.textContent = 'Verifikasi';
-                    leftActions.appendChild(verifyLink);
-                }
-
-                actions.appendChild(leftActions);
-
-                if (!cert.isDefault) {
-                    const deleteBtn = document.createElement('button');
-                    deleteBtn.type = 'button';
-                    deleteBtn.className = 'text-xs font-semibold text-slate-400 hover:text-orange-600 dark:hover:text-orange-400 transition-colors whitespace-nowrap';
-                    deleteBtn.textContent = 'Hapus';
-                    deleteBtn.addEventListener('click', () => {
-                        const updated = loadStoredCertificates().filter((item) => item.id !== cert.id);
-                        saveStoredCertificates(updated);
-                        renderCertificates();
-                    });
-                    actions.appendChild(deleteBtn);
+                    actions.appendChild(verifyLink);
                 }
 
                 body.appendChild(info);
@@ -904,26 +717,6 @@
             });
         };
 
-        const openCertModal = () => {
-            if (!certModal || !certForm || !certFormError) return;
-            certForm.reset();
-            certFormError.classList.add('hidden');
-            certModal.classList.remove('hidden');
-            document.getElementById('cert-title')?.focus();
-        };
-
-        const closeCertModal = () => {
-            certModal?.classList.add('hidden');
-        };
-
-        openCertModalBtn?.addEventListener('click', openCertModal);
-        emptyAddCertBtn?.addEventListener('click', openCertModal);
-        closeCertModalBtn?.addEventListener('click', closeCertModal);
-        cancelCertModalBtn?.addEventListener('click', closeCertModal);
-        certModal?.addEventListener('click', (e) => {
-            if (e.target === certModal) closeCertModal();
-        });
-
         closeLightboxBtn?.addEventListener('click', () => certLightbox?.classList.add('hidden'));
         certLightbox?.addEventListener('click', (e) => {
             if (e.target === certLightbox) certLightbox.classList.add('hidden');
@@ -931,76 +724,7 @@
 
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
-                closeCertModal();
                 certLightbox?.classList.add('hidden');
-            }
-        });
-
-        certForm?.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const title = document.getElementById('cert-title').value.trim();
-            const issuer = document.getElementById('cert-issuer').value.trim();
-            const date = document.getElementById('cert-date').value.trim();
-            const credentialUrl = document.getElementById('cert-url').value.trim();
-            const imageFile = certImageInput?.files?.[0];
-
-            if (!title || !issuer || !date) {
-                certFormError.textContent = 'Mohon isi nama sertifikat, penerbit, dan bulan/tahun.';
-                certFormError.classList.remove('hidden');
-                return;
-            }
-
-            if (credentialUrl && !isSafeHttpUrl(credentialUrl)) {
-                certFormError.textContent = 'Tautan kredensial harus diawali dengan https:// atau http://.';
-                certFormError.classList.remove('hidden');
-                return;
-            }
-
-            let imageDataUrl = '';
-            if (imageFile) {
-                try {
-                    imageDataUrl = await compressImageToDataUrl(imageFile);
-                } catch {
-                    certFormError.textContent = 'File gambar tidak dapat diproses. Coba file JPG atau PNG lain.';
-                    certFormError.classList.remove('hidden');
-                    return;
-                }
-            }
-
-            const existing = loadStoredCertificates();
-            const newCert = {
-                id: `cert-${Date.now()}`,
-                title,
-                issuer,
-                date,
-                credentialUrl,
-                image: imageDataUrl
-            };
-
-            const saved = saveStoredCertificates([...existing, newCert]);
-            if (!saved) {
-                certFormError.textContent = 'Penyimpanan browser penuh. Coba gunakan gambar berukuran lebih kecil.';
-                certFormError.classList.remove('hidden');
-                return;
-            }
-
-            certFormError.classList.add('hidden');
-            closeCertModal();
-            renderCertificates();
-        });
-
-        exportCertBtn?.addEventListener('click', async () => {
-            const stored = loadStoredCertificates();
-            try {
-                await navigator.clipboard.writeText(JSON.stringify(stored, null, 2));
-                if (exportCertLabel) {
-                    exportCertLabel.textContent = 'Data Tersalin!';
-                    setTimeout(() => {
-                        exportCertLabel.textContent = 'Salin Data Sertifikat';
-                    }, 2200);
-                }
-            } catch {
-                if (exportCertLabel) exportCertLabel.textContent = 'Gagal Menyalin';
             }
         });
 
