@@ -12,7 +12,8 @@ app.use((req, res, next) => {
   if (
     req.path === '/server.js' ||
     req.path === '/package.json' ||
-    req.path === '/package-lock.json'
+    req.path === '/package-lock.json' ||
+    req.path === '/vercel.json'
   ) {
     return res.status(404).send('Not found');
   }
