@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id" class="scroll-smooth dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,9 +13,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
-    <!-- Konfigurasi Tailwind untuk Font -->
+    <!-- Konfigurasi Tailwind untuk Font & Dark Mode -->
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
@@ -23,41 +24,52 @@
                     }
                 }
             }
-        }
+        };
+
+        (function () {
+            try {
+                const saved = localStorage.getItem('theme');
+                const isDark = saved ? saved === 'dark' : true;
+                document.documentElement.classList.toggle('dark', isDark);
+            } catch (e) {
+                document.documentElement.classList.add('dark');
+            }
+        })();
     </script>
 </head>
-<body class="font-sans bg-gray-900 text-white antialiased">
+<body class="font-sans bg-slate-50 text-slate-900 dark:bg-gray-900 dark:text-white antialiased transition-colors duration-200">
 
     <!-- ================= NAVBAR ================= -->
-    <nav class="fixed w-full z-50 bg-gray-900/90 backdrop-blur-md border-b border-gray-800 transition-all duration-300">
+    <nav class="fixed w-full z-50 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border-b border-slate-200 dark:border-gray-800 transition-colors duration-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
+            <div class="flex items-center justify-between h-20 gap-8">
                 <!-- Logo -->
                 <div class="flex-shrink-0">
-                    <a href="#" class="text-2xl font-bold text-white tracking-tight">
-                        Fabian<span class="text-sky-400">.dev</span>
+                    <a href="#" class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight whitespace-nowrap shrink-0">
+                        Fabian<span class="text-sky-600 dark:text-sky-400">.dev</span>
                     </a>
                 </div>
                 
                 <!-- Desktop Menu -->
                 <div class="hidden md:block">
-                    <div class="ml-10 flex items-baseline space-x-8">
-                        <a href="#about" class="text-gray-300 hover:text-sky-400 transition-colors duration-300 px-3 py-2 rounded-md font-medium">Tentang Saya</a>
-                        <a href="#skills" class="text-gray-300 hover:text-sky-400 transition-colors duration-300 px-3 py-2 rounded-md font-medium">Keahlian</a>
-                        <a href="#contact" class="text-gray-300 hover:text-sky-400 transition-colors duration-300 px-3 py-2 rounded-md font-medium">Kontak</a>
+                    <div class="flex items-baseline space-x-8">
+                        <a href="#about" class="text-slate-600 hover:text-sky-600 dark:text-gray-300 dark:hover:text-sky-400 transition-colors duration-200 px-3 py-2 rounded-md font-medium whitespace-nowrap shrink-0">Tentang Saya</a>
+                        <a href="#certificates" class="text-slate-600 hover:text-sky-600 dark:text-gray-300 dark:hover:text-sky-400 transition-colors duration-200 px-3 py-2 rounded-md font-medium whitespace-nowrap shrink-0">Sertifikat</a>
+                        <a href="#skills" class="text-slate-600 hover:text-sky-600 dark:text-gray-300 dark:hover:text-sky-400 transition-colors duration-200 px-3 py-2 rounded-md font-medium whitespace-nowrap shrink-0">Keahlian</a>
+                        <a href="#contact" class="text-slate-600 hover:text-sky-600 dark:text-gray-300 dark:hover:text-sky-400 transition-colors duration-200 px-3 py-2 rounded-md font-medium whitespace-nowrap shrink-0">Kontak</a>
                     </div>
                 </div>
                 
                 <!-- CTA Button Desktop -->
-                <div class="hidden md:block">
-                    <a href="#contact" class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2.5 rounded-lg font-semibold transition-all duration-300 shadow-lg shadow-orange-500/30">
+                <div class="hidden md:block shrink-0">
+                    <a href="#contact" class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2.5 rounded-lg font-semibold transition-colors duration-200 shadow-lg shadow-orange-500/25 whitespace-nowrap shrink-0">
                         Hubungi Saya
                     </a>
                 </div>
 
                 <!-- Mobile Menu Button (Hamburger) -->
                 <div class="-mr-2 flex md:hidden">
-                    <button type="button" id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-800 focus:outline-none transition-colors">
+                    <button type="button" id="mobile-menu-button" aria-label="Buka menu navigasi" class="inline-flex items-center justify-center p-2 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-800 focus:outline-none transition-colors">
                         <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                         </svg>
@@ -67,11 +79,12 @@
         </div>
 
         <!-- Mobile Menu (Hidden by default) -->
-        <div class="md:hidden hidden bg-gray-900 border-t border-gray-800" id="mobile-menu">
+        <div class="md:hidden hidden bg-white dark:bg-gray-900 border-t border-slate-200 dark:border-gray-800" id="mobile-menu">
             <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                <a href="#about" class="text-gray-300 hover:text-sky-400 hover:bg-gray-800 block px-3 py-2 rounded-md text-base font-medium">Tentang Saya</a>
-                <a href="#skills" class="text-gray-300 hover:text-sky-400 hover:bg-gray-800 block px-3 py-2 rounded-md text-base font-medium">Keahlian</a>
-                <a href="#contact" class="text-gray-300 hover:text-sky-400 hover:bg-gray-800 block px-3 py-2 rounded-md text-base font-medium">Kontak</a>
+                <a href="#about" class="text-slate-700 hover:text-sky-600 hover:bg-slate-100 dark:text-gray-300 dark:hover:text-sky-400 dark:hover:bg-gray-800 block px-3 py-2 rounded-md text-base font-medium">Tentang Saya</a>
+                <a href="#certificates" class="text-slate-700 hover:text-sky-600 hover:bg-slate-100 dark:text-gray-300 dark:hover:text-sky-400 dark:hover:bg-gray-800 block px-3 py-2 rounded-md text-base font-medium">Sertifikat</a>
+                <a href="#skills" class="text-slate-700 hover:text-sky-600 hover:bg-slate-100 dark:text-gray-300 dark:hover:text-sky-400 dark:hover:bg-gray-800 block px-3 py-2 rounded-md text-base font-medium">Keahlian</a>
+                <a href="#contact" class="text-slate-700 hover:text-sky-600 hover:bg-slate-100 dark:text-gray-300 dark:hover:text-sky-400 dark:hover:bg-gray-800 block px-3 py-2 rounded-md text-base font-medium">Kontak</a>
                 <a href="#contact" class="bg-orange-500 hover:bg-orange-600 text-white block px-3 py-2 rounded-md text-base font-bold mt-4 text-center">Hubungi Saya</a>
             </div>
         </div>
@@ -80,24 +93,42 @@
     <!-- ================= HERO SECTION ================= -->
     <section class="pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden relative">
         <!-- Background Glow Effect -->
-        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-sky-500/10 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-sky-400/15 dark:bg-sky-500/10 rounded-full blur-3xl -z-10 pointer-events-none"></div>
         
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
                 
                 <!-- Text Content (Kiri) -->
                 <div class="text-center lg:text-left order-2 lg:order-1">
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight mb-6">
-                        Membangun Solusi Digital yang <span class="text-sky-400">Efisien, Terstruktur, dan Berdampak.</span>
+                    <!-- Theme Switcher -->
+                    <div class="mb-6 flex justify-center lg:justify-start">
+                        <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-200/80 dark:bg-gray-800 border border-slate-300/80 dark:border-gray-700" role="group" aria-label="Pilih tema tampilan">
+                            <button type="button" data-theme-toggle="light" aria-pressed="false" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-gray-400 transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                                </svg>
+                                <span>Terang</span>
+                            </button>
+                            <button type="button" data-theme-toggle="dark" aria-pressed="true" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-gray-700 text-slate-900 dark:text-white shadow-sm transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                                </svg>
+                                <span>Gelap</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight mb-6" style="text-wrap: balance;">
+                        Membangun Solusi Digital yang <span class="text-sky-600 dark:text-sky-400">Efisien, Terstruktur, dan Berdampak.</span>
                     </h1>
-                    <p class="mt-4 text-lg sm:text-xl text-gray-300 mb-10 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                        Halo, saya <strong class="text-white">FABIAN SALMAN AL-HAFIZ</strong>. Mahasiswa Sistem Informasi di Universitas Komputama yang berfokus pada analisis sistem, pengolahan data, dan pengembangan teknologi web untuk memecahkan masalah nyata.
+                    <p class="mt-4 text-lg sm:text-xl text-slate-600 dark:text-gray-300 mb-10 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Halo, saya <strong class="text-slate-900 dark:text-white">FABIAN SALMAN AL-HAFIZ</strong>. Mahasiswa Sistem Informasi di Universitas Komputama yang berfokus pada analisis sistem, pengolahan data, dan pengembangan teknologi web untuk memecahkan masalah nyata.
                     </p>
                     <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                        <a href="#contact" class="bg-orange-500 hover:bg-orange-600 text-white px-8 py-3.5 rounded-lg font-semibold transition-all duration-300 shadow-lg shadow-orange-500/30 text-center">
+                        <a href="#contact" class="bg-orange-500 hover:bg-orange-600 text-white px-8 py-3.5 rounded-lg font-semibold transition-colors duration-200 shadow-lg shadow-orange-500/25 text-center whitespace-nowrap">
                             Mari Berkolaborasi
                         </a>
-                        <a href="#skills" class="border-2 border-sky-400 text-sky-400 hover:bg-sky-400 hover:text-gray-900 px-8 py-3.5 rounded-lg font-semibold transition-all duration-300 text-center">
+                        <a href="#skills" class="border-2 border-sky-600 text-sky-700 hover:bg-sky-600 hover:text-white dark:border-sky-400 dark:text-sky-400 dark:hover:bg-sky-400 dark:hover:text-gray-900 px-8 py-3.5 rounded-lg font-semibold transition-colors duration-200 text-center whitespace-nowrap">
                             Lihat Keahlian
                         </a>
                     </div>
@@ -105,9 +136,7 @@
 
                 <!-- Image Content (Kanan) -->
                 <div class="order-1 lg:order-2 flex justify-center lg:justify-end">
-                    <!-- Container putih untuk memisahkan foto background merah dengan tema gelap -->
-                    <div class="bg-white p-3 rounded-3xl shadow-2xl shadow-sky-500/20 border-4 border-sky-400 transform hover:scale-105 transition-transform duration-500">
-                        <!-- GANTI URL DI BAWAH INI DENGAN LINK FOTO ANDA -->
+                    <div class="bg-white p-3 rounded-3xl shadow-2xl shadow-sky-500/15 dark:shadow-sky-500/20 border-4 border-sky-500 dark:border-sky-400 transform hover:scale-105 transition-transform duration-500">
                         <img src="picture.jpeg" alt="Foto Fabian Salman Al-Hafiz" class="w-64 h-80 sm:w-80 sm:h-[400px] object-cover rounded-2xl">
                     </div>
                 </div>
@@ -117,12 +146,12 @@
     </section>
 
     <!-- ================= ABOUT SECTION ================= -->
-    <section id="about" class="py-20 bg-gray-50 text-gray-900">
+    <section id="about" class="py-20 bg-white dark:bg-gray-800/40 text-slate-900 dark:text-white border-y border-slate-200 dark:border-gray-800 transition-colors duration-200">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-12">
                 <h2 class="text-3xl sm:text-4xl font-bold inline-block border-b-4 border-orange-500 pb-2">Tentang Saya</h2>
             </div>
-            <div class="space-y-6 text-lg text-gray-600 leading-relaxed text-center sm:text-left">
+            <div class="space-y-6 text-lg text-slate-600 dark:text-gray-300 leading-relaxed text-center sm:text-left">
                 <p>
                     Saya adalah mahasiswa Sistem Informasi Universitas Komputama yang memiliki ketertarikan mendalam pada dunia teknologi dan perancangan sistem. Bagi saya, teknologi bukan hanya soal menulis kode, tetapi bagaimana membangun solusi digital yang efisien, terstruktur, dan bermanfaat bagi penggunanya.
                 </p>
@@ -133,54 +162,104 @@
         </div>
     </section>
 
+    <!-- ================= CERTIFICATES SECTION ================= -->
+    <section id="certificates" class="py-20 bg-slate-50 dark:bg-gray-900 transition-colors duration-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div class="text-center md:text-left">
+                    <p class="text-sm font-semibold text-sky-600 dark:text-sky-400 tracking-wide mb-2">
+                        Pencapaian &amp; Kredensial
+                    </p>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
+                        Sertifikat
+                    </h2>
+                    <p class="text-slate-600 dark:text-gray-400 mt-3 max-w-2xl">
+                        Dokumentasi pelatihan, kursus, dan sertifikasi kompetensi di bidang sistem informasi dan pengembangan teknologi.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center md:justify-end gap-3 shrink-0">
+                    <button type="button" id="export-certificates-btn" class="hidden inline-flex items-center justify-center gap-2 border border-slate-300 hover:border-slate-400 text-slate-700 hover:text-slate-900 dark:border-gray-700 dark:hover:border-gray-500 dark:text-gray-300 dark:hover:text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
+                        <span id="export-certificates-label">Salin Data Sertifikat</span>
+                    </button>
+                    <button type="button" id="open-certificate-modal-btn" class="inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors shadow-lg shadow-orange-500/20 whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                        </svg>
+                        <span>Tambah Sertifikat</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div id="certificates-empty" class="bg-white dark:bg-gray-800/70 border border-dashed border-slate-300 dark:border-gray-700 rounded-2xl p-10 sm:p-14 text-center max-w-3xl mx-auto">
+                <div class="w-14 h-14 bg-sky-50 dark:bg-gray-700/80 text-sky-600 dark:text-sky-400 rounded-xl flex items-center justify-center mx-auto mb-5">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Belum Ada Sertifikat yang Ditampilkan</h3>
+                <p class="text-slate-600 dark:text-gray-400 text-sm sm:text-base max-w-lg mx-auto mb-6 leading-relaxed">
+                    Tambahkan sertifikat pelatihan, seminar, atau kompetensi Anda beserta gambar dan tautan verifikasinya melalui tombol di bawah ini.
+                </p>
+                <button type="button" id="empty-add-certificate-btn" class="inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-xl text-sm font-semibold transition-colors shadow-lg shadow-orange-500/20 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                    <span>Tambah Sertifikat Pertama</span>
+                </button>
+            </div>
+
+            <!-- Certificates Grid -->
+            <div id="certificates-grid" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        </div>
+    </section>
+
     <!-- ================= SKILLS SECTION ================= -->
-    <section id="skills" class="py-20 bg-gray-900">
+    <section id="skills" class="py-20 bg-white dark:bg-gray-800/40 border-y border-slate-200 dark:border-gray-800 transition-colors duration-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
-                <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Keahlian & Fokus Area</h2>
-                <p class="text-gray-400 max-w-2xl mx-auto">Kombinasi kemampuan analisis dan teknis untuk menghasilkan solusi digital yang optimal.</p>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mb-4">Keahlian &amp; Fokus Area</h2>
+                <p class="text-slate-600 dark:text-gray-400 max-w-2xl mx-auto">Kombinasi kemampuan analisis dan teknis untuk menghasilkan solusi digital yang optimal.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 
                 <!-- Card 1 -->
-                <div class="bg-gray-800 rounded-xl p-8 border-t-4 border-sky-400 hover:-translate-y-2 hover:shadow-xl hover:shadow-sky-400/10 transition-all duration-300">
-                    <div class="w-14 h-14 bg-gray-700 rounded-lg flex items-center justify-center mb-6">
-                        <!-- Icon Flowchart/Analysis -->
-                        <svg class="w-8 h-8 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <div class="bg-white dark:bg-gray-800 rounded-xl p-8 border border-slate-200 dark:border-gray-700/70 border-t-4 border-t-sky-500 dark:border-t-sky-400 shadow-sm hover:-translate-y-2 hover:shadow-xl hover:shadow-sky-500/10 transition-all duration-300">
+                    <div class="w-14 h-14 bg-sky-50 dark:bg-gray-700 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-sky-600 dark:text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"></path>
                         </svg>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-3">Analisis & Perancangan Sistem</h3>
-                    <p class="text-gray-400 leading-relaxed">
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Analisis &amp; Perancangan Sistem</h3>
+                    <p class="text-slate-600 dark:text-gray-400 leading-relaxed">
                         Merancang alur sistem, diagram proses (UML/Flowchart), dan memetakan kebutuhan bisnis ke dalam solusi teknis yang tepat sasaran.
                     </p>
                 </div>
 
                 <!-- Card 2 -->
-                <div class="bg-gray-800 rounded-xl p-8 border-t-4 border-orange-500 hover:-translate-y-2 hover:shadow-xl hover:shadow-orange-500/10 transition-all duration-300">
-                    <div class="w-14 h-14 bg-gray-700 rounded-lg flex items-center justify-center mb-6">
-                        <!-- Icon Code/Web -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl p-8 border border-slate-200 dark:border-gray-700/70 border-t-4 border-t-orange-500 dark:border-t-orange-500 shadow-sm hover:-translate-y-2 hover:shadow-xl hover:shadow-orange-500/10 transition-all duration-300">
+                    <div class="w-14 h-14 bg-orange-50 dark:bg-gray-700 rounded-lg flex items-center justify-center mb-6">
                         <svg class="w-8 h-8 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
                         </svg>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-3">Pengembangan Web</h3>
-                    <p class="text-gray-400 leading-relaxed">
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Pengembangan Web</h3>
+                    <p class="text-slate-600 dark:text-gray-400 leading-relaxed">
                         Membangun antarmuka web yang responsif dan ramah pengguna menggunakan teknologi web modern untuk pengalaman pengguna yang optimal.
                     </p>
                 </div>
 
                 <!-- Card 3 -->
-                <div class="bg-gray-800 rounded-xl p-8 border-t-4 border-sky-400 hover:-translate-y-2 hover:shadow-xl hover:shadow-sky-400/10 transition-all duration-300">
-                    <div class="w-14 h-14 bg-gray-700 rounded-lg flex items-center justify-center mb-6">
-                        <!-- Icon Database -->
-                        <svg class="w-8 h-8 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <div class="bg-white dark:bg-gray-800 rounded-xl p-8 border border-slate-200 dark:border-gray-700/70 border-t-4 border-t-sky-500 dark:border-t-sky-400 shadow-sm hover:-translate-y-2 hover:shadow-xl hover:shadow-sky-500/10 transition-all duration-300">
+                    <div class="w-14 h-14 bg-sky-50 dark:bg-gray-700 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-sky-600 dark:text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path>
                         </svg>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-3">Manajemen & Pengolahan Data</h3>
-                    <p class="text-gray-400 leading-relaxed">
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Manajemen &amp; Pengolahan Data</h3>
+                    <p class="text-slate-600 dark:text-gray-400 leading-relaxed">
                         Merancang dan mengelola struktur basis data (database) yang aman serta efisien untuk mendukung kebutuhan operasional sistem.
                     </p>
                 </div>
@@ -190,52 +269,759 @@
     </section>
 
     <!-- ================= CONTACT SECTION ================= -->
-    <section id="contact" class="py-20 bg-gradient-to-br from-sky-400 to-sky-600 text-gray-900">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-6 text-gray-900">
-                Mari Ciptakan Sesuatu yang Hebat Bersama!
-            </h2>
-            <p class="text-lg md:text-xl text-sky-900 mb-10 max-w-2xl mx-auto font-medium leading-relaxed">
-                Saya selalu tertarik untuk berdiskusi tentang teknologi, proyek sistem informasi, atau peluang kerja sama. Apakah Anda memiliki ide proyek, membutuhkan analisis sistem, atau ingin berdiskusi seputar pengembangan web? Jangan ragu untuk menghubungi saya!
-            </p>
-            
-            <a href="mailto:abiannn121@gmail.com" class="inline-block text-xl md:text-2xl font-bold underline decoration-orange-500 decoration-4 underline-offset-8 hover:text-white transition-colors duration-300 mb-10">
-                abiannn121@gmail.com
-            </a>
-            
-            <div>
-                <a href="mailto:abiannn121@gmail.com" class="inline-block bg-gray-900 text-white hover:bg-orange-500 hover:text-white px-10 py-4 rounded-xl font-bold text-lg transition-all duration-300 shadow-xl hover:shadow-orange-500/50 transform hover:-translate-y-1">
-                    Kirim Pesan Sekarang
-                </a>
+    <section id="contact" class="py-24 bg-slate-50 dark:bg-gray-900 relative overflow-hidden transition-colors duration-200">
+        <div class="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-sky-400/15 dark:bg-sky-500/10 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Info & Direct Contact (Kiri) -->
+                <div class="lg:col-span-5 text-center lg:text-left">
+                    <p class="text-sm font-semibold text-sky-600 dark:text-sky-400 tracking-wide mb-3">
+                        Kontak &amp; Kolaborasi
+                    </p>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white leading-tight mb-5" style="text-wrap: balance;">
+                        Mari Ciptakan Sesuatu yang Hebat Bersama!
+                    </h2>
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-gray-300 leading-relaxed mb-8">
+                        Saya selalu terbuka untuk berdiskusi tentang teknologi, proyek sistem informasi, atau peluang kerja sama. Jangan ragu untuk menghubungi saya melalui email atau kirim pesan langsung.
+                    </p>
+
+                    <div class="bg-slate-50 dark:bg-gray-800/70 border border-slate-200 dark:border-gray-700/80 rounded-2xl p-6 text-left space-y-4">
+                        <div>
+                            <p class="text-xs font-medium text-slate-500 dark:text-gray-400 mb-1">Email Langsung</p>
+                            <a href="mailto:abiannn121@gmail.com" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white hover:text-sky-600 dark:hover:text-sky-400 transition-colors break-all">
+                                abiannn121@gmail.com
+                            </a>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3 pt-1">
+                            <button type="button" id="copy-email-btn" class="inline-flex items-center justify-center gap-2 bg-slate-200 hover:bg-slate-300 text-slate-900 dark:bg-gray-700 dark:hover:bg-gray-600 dark:text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
+                                <svg class="w-4 h-4 text-sky-600 dark:text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                </svg>
+                                <span id="copy-email-label">Salin Email</span>
+                            </button>
+                            <a href="mailto:abiannn121@gmail.com" class="inline-flex items-center justify-center gap-2 border border-sky-600/60 text-sky-700 hover:bg-sky-600 hover:text-white dark:border-sky-400/60 dark:text-sky-400 dark:hover:bg-sky-400 dark:hover:text-gray-900 px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
+                                Buka Aplikasi Email
+                            </a>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-200 dark:border-gray-700/70 text-sm text-slate-500 dark:text-gray-400 flex flex-wrap items-center gap-x-2 gap-y-1">
+                            <span>Universitas Komputama</span>
+                            <span aria-hidden="true">&middot;</span>
+                            <span>Sistem Informasi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Contact Form (Kanan) -->
+                <div class="lg:col-span-7">
+                    <div class="bg-slate-50 dark:bg-gray-800/80 border border-slate-200 dark:border-gray-700/80 rounded-2xl p-6 sm:p-8 shadow-sm dark:shadow-xl">
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Kirim Pesan Cepat</h3>
+                        <p class="text-sm text-slate-600 dark:text-gray-400 mb-6">Isi formulir di bawah ini untuk menyiapkan pesan Anda.</p>
+
+                        <form id="contact-form" class="space-y-5" novalidate>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="sender-name" class="block text-sm font-medium text-slate-700 dark:text-gray-300 mb-2">Nama Lengkap</label>
+                                    <input type="text" id="sender-name" name="name" required placeholder="Nama Anda" class="w-full bg-white dark:bg-gray-900/90 border border-slate-300 dark:border-gray-700 focus:border-sky-500 dark:focus:border-sky-400 focus:ring-2 focus:ring-sky-500/20 dark:focus:ring-sky-400/30 rounded-xl px-4 py-3 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-500 text-sm outline-none transition-colors">
+                                </div>
+                                <div>
+                                    <label for="sender-email" class="block text-sm font-medium text-slate-700 dark:text-gray-300 mb-2">Alamat Email</label>
+                                    <input type="email" id="sender-email" name="email" required placeholder="nama@email.com" class="w-full bg-white dark:bg-gray-900/90 border border-slate-300 dark:border-gray-700 focus:border-sky-500 dark:focus:border-sky-400 focus:ring-2 focus:ring-sky-500/20 dark:focus:ring-sky-400/30 rounded-xl px-4 py-3 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-500 text-sm outline-none transition-colors">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="message-subject" class="block text-sm font-medium text-slate-700 dark:text-gray-300 mb-2">Topik Diskusi</label>
+                                <input type="text" id="message-subject" name="subject" required placeholder="Contoh: Kolaborasi Proyek Web / Analisis Sistem" class="w-full bg-white dark:bg-gray-900/90 border border-slate-300 dark:border-gray-700 focus:border-sky-500 dark:focus:border-sky-400 focus:ring-2 focus:ring-sky-500/20 dark:focus:ring-sky-400/30 rounded-xl px-4 py-3 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-500 text-sm outline-none transition-colors">
+                            </div>
+
+                            <div>
+                                <label for="message-body" class="block text-sm font-medium text-slate-700 dark:text-gray-300 mb-2">Pesan</label>
+                                <textarea id="message-body" name="message" rows="4" required placeholder="Ceritakan singkat kebutuhan atau ide proyek Anda..." class="w-full bg-white dark:bg-gray-900/90 border border-slate-300 dark:border-gray-700 focus:border-sky-500 dark:focus:border-sky-400 focus:ring-2 focus:ring-sky-500/20 dark:focus:ring-sky-400/30 rounded-xl px-4 py-3 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-500 text-sm outline-none transition-colors resize-y"></textarea>
+                            </div>
+
+                            <p id="form-error" class="hidden text-sm text-orange-600 dark:text-orange-400 font-medium" role="alert"></p>
+
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                                <button type="submit" class="bg-orange-500 hover:bg-orange-600 text-white px-8 py-3.5 rounded-xl font-bold text-base transition-colors shadow-lg shadow-orange-500/25 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400">
+                                    Kirim Pesan Sekarang
+                                </button>
+                                <span class="text-xs text-slate-500 dark:text-gray-400">Balasan biasanya dalam 1&ndash;2 hari kerja.</span>
+                            </div>
+                        </form>
+
+                        <!-- Success State -->
+                        <div id="contact-success" class="hidden text-center py-8 space-y-4">
+                            <div class="w-12 h-12 rounded-full bg-sky-500/10 dark:bg-sky-500/15 border border-sky-500/30 dark:border-sky-400/40 text-sky-600 dark:text-sky-400 flex items-center justify-center mx-auto">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <h4 class="text-xl font-bold text-slate-900 dark:text-white">Pesan Siap Dikirim!</h4>
+                            <p class="text-sm text-slate-600 dark:text-gray-300 max-w-md mx-auto">
+                                Terima kasih, <span id="success-name" class="font-semibold text-slate-900 dark:text-white"></span>. Klik tombol di bawah untuk mengirim langsung via aplikasi email Anda, atau salin email tujuan.
+                            </p>
+                            <div class="flex flex-wrap justify-center gap-3 pt-2">
+                                <a id="mailto-draft-link" href="mailto:abiannn121@gmail.com" class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-xl text-sm font-bold transition-colors whitespace-nowrap">
+                                    Lanjutkan ke Email
+                                </a>
+                                <button type="button" id="reset-form-btn" class="border border-slate-300 hover:border-slate-400 text-slate-700 hover:text-slate-900 dark:border-gray-600 dark:hover:border-gray-400 dark:text-gray-200 dark:hover:text-white px-6 py-3 rounded-xl text-sm font-semibold transition-colors whitespace-nowrap">
+                                    Tulis Pesan Lain
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
     </section>
 
     <!-- ================= FOOTER ================= -->
-    <footer class="bg-black py-8 border-t border-gray-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <p class="text-gray-500 text-sm">
-                &copy; 2026 Fabian Salman Al-hafiz. All rights reserved.
-            </p>
+    <footer class="bg-slate-100 dark:bg-gray-950 border-t border-slate-200 dark:border-gray-800 py-10 transition-colors duration-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-left">
+                    <a href="#" class="text-xl font-bold text-slate-900 dark:text-white tracking-tight">
+                        Fabian<span class="text-sky-600 dark:text-sky-400">.dev</span>
+                    </a>
+                    <p class="text-sm text-slate-600 dark:text-gray-400 mt-1">
+                        Mahasiswa Sistem Informasi &middot; Universitas Komputama
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-6">
+                    <nav aria-label="Footer navigation" class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium text-slate-600 dark:text-gray-400">
+                        <a href="#about" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors whitespace-nowrap">Tentang Saya</a>
+                        <a href="#certificates" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors whitespace-nowrap">Sertifikat</a>
+                        <a href="#skills" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors whitespace-nowrap">Keahlian</a>
+                        <a href="#contact" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors whitespace-nowrap">Kontak</a>
+                        <a href="#" class="hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap">Kembali ke Atas</a>
+                    </nav>
+
+                    <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-200/80 dark:bg-gray-800 border border-slate-300/80 dark:border-gray-700" role="group" aria-label="Pilih tema tampilan di footer">
+                        <button type="button" data-theme-toggle="light" aria-pressed="false" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-gray-400 transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                            </svg>
+                            <span>Terang</span>
+                        </button>
+                        <button type="button" data-theme-toggle="dark" aria-pressed="true" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-gray-700 text-slate-900 dark:text-white shadow-sm transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                            </svg>
+                            <span>Gelap</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-200 dark:border-gray-800/80 mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-gray-500">
+                <p>&copy; 2026 Fabian Salman Al-Hafiz. All rights reserved.</p>
+                <a href="mailto:abiannn121@gmail.com" class="hover:text-slate-900 dark:hover:text-gray-300 transition-colors">
+                    abiannn121@gmail.com
+                </a>
+            </div>
         </div>
     </footer>
 
-    <!-- ================= SCRIPT UNTUK MOBILE MENU ================= -->
+    <!-- ================= MODAL TAMBAH SERTIFIKAT ================= -->
+    <div id="certificate-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
+        <div class="bg-white dark:bg-gray-900 border border-slate-200 dark:border-gray-700 rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-gray-800">
+                <h3 id="cert-modal-title" class="text-lg font-bold text-slate-900 dark:text-white">Tambah Sertifikat</h3>
+                <button type="button" id="close-certificate-modal-btn" aria-label="Tutup modal tambah sertifikat" class="p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-800 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="certificate-form" class="p-6 space-y-4" novalidate>
+                <div>
+                    <label for="cert-title" class="block text-sm font-medium text-slate-700 dark:text-gray-300 mb-1.5">Nama Sertifikat</label>
+                    <input type="text" id="cert-title" required placeholder="Contoh: Dasar Analisis Sistem &amp; Basis Data" class="w-full bg-slate-50 dark:bg-gray-800 border border-slate-300 dark:border-gray-700 focus:border-sky-500 dark:focus:border-sky-400 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-500 text-sm outline-none transition-colors">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="cert-issuer" class="block text-sm font-medium text-slate-700 dark:text-gray-300 mb-1.5">Penerbit / Lembaga</label>
+                        <input type="text" id="cert-issuer" required placeholder="Contoh: Dicoding / Kampus" class="w-full bg-slate-50 dark:bg-gray-800 border border-slate-300 dark:border-gray-700 focus:border-sky-500 dark:focus:border-sky-400 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-500 text-sm outline-none transition-colors">
+                    </div>
+                    <div>
+                        <label for="cert-date" class="block text-sm font-medium text-slate-700 dark:text-gray-300 mb-1.5">Bulan / Tahun</label>
+                        <input type="text" id="cert-date" required placeholder="Contoh: Mei 2026" class="w-full bg-slate-50 dark:bg-gray-800 border border-slate-300 dark:border-gray-700 focus:border-sky-500 dark:focus:border-sky-400 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-500 text-sm outline-none transition-colors">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="cert-url" class="block text-sm font-medium text-slate-700 dark:text-gray-300 mb-1.5">Tautan Kredensial <span class="text-slate-400 font-normal">(opsional)</span></label>
+                    <input type="url" id="cert-url" placeholder="https://..." class="w-full bg-slate-50 dark:bg-gray-800 border border-slate-300 dark:border-gray-700 focus:border-sky-500 dark:focus:border-sky-400 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-500 text-sm outline-none transition-colors">
+                </div>
+
+                <div>
+                    <label for="cert-image-file" class="block text-sm font-medium text-slate-700 dark:text-gray-300 mb-1.5">Gambar Sertifikat <span class="text-slate-400 font-normal">(opsional, PNG/JPG)</span></label>
+                    <input type="file" id="cert-image-file" accept="image/*" class="block w-full text-sm text-slate-600 dark:text-gray-300 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-sky-50 file:text-sky-700 hover:file:bg-sky-100 dark:file:bg-gray-800 dark:file:text-sky-400 dark:hover:file:bg-gray-700 cursor-pointer">
+                </div>
+
+                <p id="cert-form-error" class="hidden text-sm text-orange-600 dark:text-orange-400 font-medium" role="alert"></p>
+
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button type="button" id="cancel-certificate-modal-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-gray-300 dark:hover:text-white dark:hover:bg-gray-800 transition-colors">
+                        Batal
+                    </button>
+                    <button type="submit" class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2.5 rounded-xl text-sm font-semibold transition-colors shadow-lg shadow-orange-500/20">
+                        Simpan Sertifikat
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= LIGHTBOX DETAIL SERTIFIKAT ================= -->
+    <div id="certificate-lightbox" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+        <div class="bg-white dark:bg-gray-900 border border-slate-200 dark:border-gray-700 rounded-2xl w-full max-w-3xl shadow-2xl overflow-hidden">
+            <div class="flex items-center justify-between gap-4 px-6 py-4 border-b border-slate-200 dark:border-gray-800">
+                <div class="min-w-0">
+                    <h3 id="lightbox-title" class="text-lg font-bold text-slate-900 dark:text-white truncate"></h3>
+                    <p id="lightbox-meta" class="text-xs text-slate-500 dark:text-gray-400 mt-0.5"></p>
+                </div>
+                <button type="button" id="close-lightbox-btn" aria-label="Tutup tampilan sertifikat" class="p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-800 transition-colors shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div id="lightbox-media" class="p-6 bg-slate-100 dark:bg-gray-950 flex items-center justify-center max-h-[70vh] overflow-auto"></div>
+            <div id="lightbox-footer" class="px-6 py-4 border-t border-slate-200 dark:border-gray-800 flex items-center justify-between gap-4">
+                <span class="text-xs text-slate-500 dark:text-gray-400">Tekan ESC untuk menutup</span>
+                <a id="lightbox-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap">
+                    Buka Kredensial
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= SCRIPT INTERAKTIF ================= -->
     <script>
+        // Pengaturan Mode Gelap & Terang
+        const themeButtons = document.querySelectorAll('[data-theme-toggle]');
+        const applyTheme = (theme) => {
+            const isDark = theme === 'dark';
+            document.documentElement.classList.toggle('dark', isDark);
+            try {
+                localStorage.setItem('theme', theme);
+            } catch {}
+
+            themeButtons.forEach((button) => {
+                const isActive = button.getAttribute('data-theme-toggle') === theme;
+                button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+                if (isActive) {
+                    button.classList.add('bg-white', 'dark:bg-gray-700', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+                    button.classList.remove('text-slate-600', 'dark:text-gray-400');
+                } else {
+                    button.classList.remove('bg-white', 'dark:bg-gray-700', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+                    button.classList.add('text-slate-600', 'dark:text-gray-400');
+                }
+            });
+        };
+
+        applyTheme(document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+
+        themeButtons.forEach((button) => {
+            button.addEventListener('click', () => {
+                const targetTheme = button.getAttribute('data-theme-toggle');
+                if (targetTheme) {
+                    applyTheme(targetTheme);
+                }
+            });
+        });
+
+        // Menu Mobile
         const btn = document.getElementById('mobile-menu-button');
         const menu = document.getElementById('mobile-menu');
 
-        btn.addEventListener('click', () => {
-            menu.classList.toggle('hidden');
+        if (btn && menu) {
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+
+            const menuLinks = menu.querySelectorAll('a');
+            menuLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                });
+            });
+        }
+
+        // Salin email ke clipboard
+        const copyEmailBtn = document.getElementById('copy-email-btn');
+        const copyEmailLabel = document.getElementById('copy-email-label');
+        if (copyEmailBtn && copyEmailLabel) {
+            copyEmailBtn.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText('abiannn121@gmail.com');
+                    copyEmailLabel.textContent = 'Email Tersalin!';
+                    setTimeout(() => {
+                        copyEmailLabel.textContent = 'Salin Email';
+                    }, 2200);
+                } catch {
+                    copyEmailLabel.textContent = 'abiannn121@gmail.com';
+                }
+            });
+        }
+
+        // Formulir kontak interaktif
+        const contactForm = document.getElementById('contact-form');
+        const contactSuccess = document.getElementById('contact-success');
+        const formError = document.getElementById('form-error');
+        const successName = document.getElementById('success-name');
+        const mailtoDraftLink = document.getElementById('mailto-draft-link');
+        const resetFormBtn = document.getElementById('reset-form-btn');
+
+        if (contactForm && contactSuccess && formError) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('sender-name').value.trim();
+                const email = document.getElementById('sender-email').value.trim();
+                const subject = document.getElementById('message-subject').value.trim();
+                const message = document.getElementById('message-body').value.trim();
+
+                if (!name || !email || !subject || !message) {
+                    formError.textContent = 'Mohon lengkapi semua kolom sebelum mengirim pesan.';
+                    formError.classList.remove('hidden');
+                    return;
+                }
+
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    formError.textContent = 'Mohon masukkan alamat email yang valid.';
+                    formError.classList.remove('hidden');
+                    return;
+                }
+
+                formError.classList.add('hidden');
+                successName.textContent = name;
+
+                const mailSubject = encodeURIComponent(subject);
+                const mailBody = encodeURIComponent(`Halo Fabian,\n\nNama: ${name}\nEmail: ${email}\n\n${message}`);
+                mailtoDraftLink.href = `mailto:abiannn121@gmail.com?subject=${mailSubject}&body=${mailBody}`;
+
+                contactForm.classList.add('hidden');
+                contactSuccess.classList.remove('hidden');
+            });
+
+            if (resetFormBtn) {
+                resetFormBtn.addEventListener('click', () => {
+                    contactForm.reset();
+                    formError.classList.add('hidden');
+                    contactSuccess.classList.add('hidden');
+                    contactForm.classList.remove('hidden');
+                });
+            }
+        }
+
+        // ================= MANAJEMEN SERTIFIKAT =================
+        // Untuk menampilkan sertifikat secara permanen di GitHub/Vercel,
+        // Anda dapat mengisi daftar objek di dalam DEFAULT_CERTIFICATES di bawah ini:
+        // Contoh:
+        // {
+        //     id: 'cert-1',
+        //     title: 'Nama Sertifikat',
+        //     issuer: 'Nama Penerbit',
+        //     date: 'Mei 2026',
+        //     credentialUrl: 'https://contoh.com/verifikasi',
+        //     image: 'sertifikat-1.jpg'
+        // }
+        const DEFAULT_CERTIFICATES = [
+            {
+                id: 'cert-toeic-2026',
+                title: 'TOEIC Prediction Test (Skor 640)',
+                issuer: 'American English Course',
+                date: 'Februari 2026',
+                summary: 'Listening 160 · Reading 480 · No. 172/AMEC/II/2026',
+                credentialUrl: '',
+                image: 'public/assets/aistudio/WhatsApp_Image_2026-12-01_at_10.08.27_2f888a72.jpeg'
+            },
+            {
+                id: 'cert-bnsp-2025',
+                title: 'Sertifikat Kompetensi — Engine Tune Up Sistem Injeksi',
+                issuer: 'BNSP / LSP-TOP Indonesia',
+                date: 'Oktober 2025',
+                summary: 'Bidang Otomotif · No. Reg. OTO.349.02565.2025',
+                credentialUrl: '',
+                image: 'public/assets/aistudio/WhatsApp_Image_2026-12-01_at_10.08.2_f59c3ba2.jpeg'
+            },
+            {
+                id: 'cert-pkl-2025',
+                title: 'Sertifikat Praktik Kerja Lapangan (PKL)',
+                issuer: 'Bengkel Utama Jaya Motor & SMK Negeri Karangpucung',
+                date: 'November 2025',
+                summary: 'Teknik Kendaraan Ringan · 4 Agustus – 28 November 2025',
+                credentialUrl: '',
+                image: 'public/assets/aistudio/WhatsApp_Image2_2026-12-01_at_10.08.26_68cda18d.jpeg'
+            }
+        ];
+        const CERT_STORAGE_KEY = 'portfolio_certificates_v1';
+
+        const certificatesEmpty = document.getElementById('certificates-empty');
+        const certificatesGrid = document.getElementById('certificates-grid');
+        const exportCertBtn = document.getElementById('export-certificates-btn');
+        const exportCertLabel = document.getElementById('export-certificates-label');
+        const openCertModalBtn = document.getElementById('open-certificate-modal-btn');
+        const emptyAddCertBtn = document.getElementById('empty-add-certificate-btn');
+        const certModal = document.getElementById('certificate-modal');
+        const closeCertModalBtn = document.getElementById('close-certificate-modal-btn');
+        const cancelCertModalBtn = document.getElementById('cancel-certificate-modal-btn');
+        const certForm = document.getElementById('certificate-form');
+        const certFormError = document.getElementById('cert-form-error');
+        const certImageInput = document.getElementById('cert-image-file');
+
+        const certLightbox = document.getElementById('certificate-lightbox');
+        const closeLightboxBtn = document.getElementById('close-lightbox-btn');
+        const lightboxTitle = document.getElementById('lightbox-title');
+        const lightboxMeta = document.getElementById('lightbox-meta');
+        const lightboxMedia = document.getElementById('lightbox-media');
+        const lightboxLink = document.getElementById('lightbox-link');
+
+        const isSafeHttpUrl = (value) => {
+            if (!value) return false;
+            try {
+                const parsed = new URL(value);
+                return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+            } catch {
+                return false;
+            }
+        };
+
+        const loadStoredCertificates = () => {
+            try {
+                const raw = localStorage.getItem(CERT_STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch {
+                return [];
+            }
+        };
+
+        const saveStoredCertificates = (items) => {
+            try {
+                localStorage.setItem(CERT_STORAGE_KEY, JSON.stringify(items));
+                return true;
+            } catch {
+                return false;
+            }
+        };
+
+        const compressImageToDataUrl = (file) => new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => {
+                const img = new Image();
+                img.onload = () => {
+                    const maxDim = 1000;
+                    let { width, height } = img;
+                    if (width > maxDim || height > maxDim) {
+                        if (width >= height) {
+                            height = Math.round((height * maxDim) / width);
+                            width = maxDim;
+                        } else {
+                            width = Math.round((width * maxDim) / height);
+                            height = maxDim;
+                        }
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    if (!ctx) {
+                        resolve(String(reader.result));
+                        return;
+                    }
+                    ctx.drawImage(img, 0, 0, width, height);
+                    resolve(canvas.toDataURL('image/jpeg', 0.82));
+                };
+                img.onerror = () => reject(new Error('Gambar tidak valid'));
+                img.src = String(reader.result);
+            };
+            reader.onerror = () => reject(new Error('Gagal membaca file'));
+            reader.readAsDataURL(file);
         });
 
-        // Menutup menu saat link diklik
-        const menuLinks = menu.querySelectorAll('a');
-        menuLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                menu.classList.add('hidden');
+        const createFallbackGraphic = (title, issuer) => {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-slate-100 to-sky-50 dark:from-gray-800 dark:to-gray-900';
+
+            const iconBox = document.createElement('div');
+            iconBox.className = 'w-12 h-12 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center mb-3';
+            iconBox.innerHTML = '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>';
+
+            const titleEl = document.createElement('p');
+            titleEl.className = 'text-sm font-bold text-slate-800 dark:text-white line-clamp-2';
+            titleEl.textContent = title;
+
+            const issuerEl = document.createElement('p');
+            issuerEl.className = 'text-xs text-slate-500 dark:text-gray-400 mt-1';
+            issuerEl.textContent = issuer;
+
+            wrapper.appendChild(iconBox);
+            wrapper.appendChild(titleEl);
+            wrapper.appendChild(issuerEl);
+            return wrapper;
+        };
+
+        const openLightbox = (cert) => {
+            if (!certLightbox || !lightboxTitle || !lightboxMeta || !lightboxMedia || !lightboxLink) return;
+            lightboxTitle.textContent = cert.title;
+            lightboxMeta.textContent = `${cert.issuer} · ${cert.date}`;
+            lightboxMedia.innerHTML = '';
+
+            if (cert.image) {
+                const img = document.createElement('img');
+                img.src = cert.image;
+                img.alt = cert.title;
+                img.referrerPolicy = 'no-referrer';
+                img.className = 'max-h-[60vh] w-auto rounded-xl object-contain shadow-md';
+                img.onerror = () => {
+                    lightboxMedia.innerHTML = '';
+                    const fallback = createFallbackGraphic(cert.title, cert.issuer);
+                    fallback.classList.add('min-h-[240px]', 'rounded-xl');
+                    lightboxMedia.appendChild(fallback);
+                };
+                lightboxMedia.appendChild(img);
+            } else {
+                const fallback = createFallbackGraphic(cert.title, cert.issuer);
+                fallback.classList.add('min-h-[240px]', 'rounded-xl');
+                lightboxMedia.appendChild(fallback);
+            }
+
+            if (isSafeHttpUrl(cert.credentialUrl)) {
+                lightboxLink.href = cert.credentialUrl;
+                lightboxLink.classList.remove('hidden');
+            } else {
+                lightboxLink.classList.add('hidden');
+            }
+
+            certLightbox.classList.remove('hidden');
+        };
+
+        const renderCertificates = () => {
+            if (!certificatesEmpty || !certificatesGrid || !exportCertBtn) return;
+            const stored = loadStoredCertificates();
+            const allCerts = [
+                ...DEFAULT_CERTIFICATES.map((item) => ({ ...item, isDefault: true })),
+                ...stored.map((item) => ({ ...item, isDefault: false }))
+            ];
+
+            certificatesGrid.innerHTML = '';
+
+            if (allCerts.length === 0) {
+                certificatesEmpty.classList.remove('hidden');
+                certificatesGrid.classList.add('hidden');
+                exportCertBtn.classList.add('hidden');
+                return;
+            }
+
+            certificatesEmpty.classList.add('hidden');
+            certificatesGrid.classList.remove('hidden');
+            exportCertBtn.classList.toggle('hidden', stored.length === 0);
+
+            allCerts.forEach((cert) => {
+                const card = document.createElement('article');
+                card.className = 'bg-white dark:bg-gray-800 rounded-2xl border border-slate-200 dark:border-gray-700/80 overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-xl transition-all duration-200 flex flex-col';
+
+                const previewBtn = document.createElement('button');
+                previewBtn.type = 'button';
+                previewBtn.className = 'aspect-[4/3] w-full overflow-hidden bg-slate-100 dark:bg-gray-900 border-b border-slate-200 dark:border-gray-700/80 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500';
+                previewBtn.setAttribute('aria-label', `Lihat detail ${cert.title}`);
+
+                if (cert.image) {
+                    const img = document.createElement('img');
+                    img.src = cert.image;
+                    img.alt = `Sertifikat ${cert.title}`;
+                    img.referrerPolicy = 'no-referrer';
+                    img.className = 'w-full h-full object-contain p-2';
+                    img.onerror = () => {
+                        previewBtn.innerHTML = '';
+                        previewBtn.appendChild(createFallbackGraphic(cert.title, cert.issuer));
+                    };
+                    previewBtn.appendChild(img);
+                } else {
+                    previewBtn.appendChild(createFallbackGraphic(cert.title, cert.issuer));
+                }
+
+                previewBtn.addEventListener('click', () => openLightbox(cert));
+
+                const body = document.createElement('div');
+                body.className = 'p-6 flex-1 flex flex-col justify-between gap-4';
+
+                const info = document.createElement('div');
+                const meta = document.createElement('p');
+                meta.className = 'text-xs font-medium text-slate-500 dark:text-gray-400 mb-2';
+                meta.textContent = `${cert.issuer} · ${cert.date}`;
+
+                const title = document.createElement('h3');
+                title.className = 'text-lg font-bold text-slate-900 dark:text-white leading-snug';
+                title.textContent = cert.title;
+
+                info.appendChild(meta);
+                info.appendChild(title);
+
+                if (cert.summary) {
+                    const summary = document.createElement('p');
+                    summary.className = 'text-sm text-slate-600 dark:text-gray-400 mt-2 leading-relaxed';
+                    summary.textContent = cert.summary;
+                    info.appendChild(summary);
+                }
+
+                const actions = document.createElement('div');
+                actions.className = 'flex items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-gray-700/70';
+
+                const leftActions = document.createElement('div');
+                leftActions.className = 'flex items-center gap-3';
+
+                const detailBtn = document.createElement('button');
+                detailBtn.type = 'button';
+                detailBtn.className = 'text-sm font-semibold text-sky-600 hover:text-sky-700 dark:text-sky-400 dark:hover:text-sky-300 transition-colors whitespace-nowrap';
+                detailBtn.textContent = 'Lihat Detail';
+                detailBtn.addEventListener('click', () => openLightbox(cert));
+                leftActions.appendChild(detailBtn);
+
+                if (isSafeHttpUrl(cert.credentialUrl)) {
+                    const verifyLink = document.createElement('a');
+                    verifyLink.href = cert.credentialUrl;
+                    verifyLink.target = '_blank';
+                    verifyLink.rel = 'noopener noreferrer';
+                    verifyLink.className = 'text-sm font-semibold text-slate-600 hover:text-slate-900 dark:text-gray-300 dark:hover:text-white transition-colors whitespace-nowrap';
+                    verifyLink.textContent = 'Verifikasi';
+                    leftActions.appendChild(verifyLink);
+                }
+
+                actions.appendChild(leftActions);
+
+                if (!cert.isDefault) {
+                    const deleteBtn = document.createElement('button');
+                    deleteBtn.type = 'button';
+                    deleteBtn.className = 'text-xs font-semibold text-slate-400 hover:text-orange-600 dark:hover:text-orange-400 transition-colors whitespace-nowrap';
+                    deleteBtn.textContent = 'Hapus';
+                    deleteBtn.addEventListener('click', () => {
+                        const updated = loadStoredCertificates().filter((item) => item.id !== cert.id);
+                        saveStoredCertificates(updated);
+                        renderCertificates();
+                    });
+                    actions.appendChild(deleteBtn);
+                }
+
+                body.appendChild(info);
+                body.appendChild(actions);
+                card.appendChild(previewBtn);
+                card.appendChild(body);
+                certificatesGrid.appendChild(card);
             });
+        };
+
+        const openCertModal = () => {
+            if (!certModal || !certForm || !certFormError) return;
+            certForm.reset();
+            certFormError.classList.add('hidden');
+            certModal.classList.remove('hidden');
+            document.getElementById('cert-title')?.focus();
+        };
+
+        const closeCertModal = () => {
+            certModal?.classList.add('hidden');
+        };
+
+        openCertModalBtn?.addEventListener('click', openCertModal);
+        emptyAddCertBtn?.addEventListener('click', openCertModal);
+        closeCertModalBtn?.addEventListener('click', closeCertModal);
+        cancelCertModalBtn?.addEventListener('click', closeCertModal);
+        certModal?.addEventListener('click', (e) => {
+            if (e.target === certModal) closeCertModal();
         });
+
+        closeLightboxBtn?.addEventListener('click', () => certLightbox?.classList.add('hidden'));
+        certLightbox?.addEventListener('click', (e) => {
+            if (e.target === certLightbox) certLightbox.classList.add('hidden');
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeCertModal();
+                certLightbox?.classList.add('hidden');
+            }
+        });
+
+        certForm?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const title = document.getElementById('cert-title').value.trim();
+            const issuer = document.getElementById('cert-issuer').value.trim();
+            const date = document.getElementById('cert-date').value.trim();
+            const credentialUrl = document.getElementById('cert-url').value.trim();
+            const imageFile = certImageInput?.files?.[0];
+
+            if (!title || !issuer || !date) {
+                certFormError.textContent = 'Mohon isi nama sertifikat, penerbit, dan bulan/tahun.';
+                certFormError.classList.remove('hidden');
+                return;
+            }
+
+            if (credentialUrl && !isSafeHttpUrl(credentialUrl)) {
+                certFormError.textContent = 'Tautan kredensial harus diawali dengan https:// atau http://.';
+                certFormError.classList.remove('hidden');
+                return;
+            }
+
+            let imageDataUrl = '';
+            if (imageFile) {
+                try {
+                    imageDataUrl = await compressImageToDataUrl(imageFile);
+                } catch {
+                    certFormError.textContent = 'File gambar tidak dapat diproses. Coba file JPG atau PNG lain.';
+                    certFormError.classList.remove('hidden');
+                    return;
+                }
+            }
+
+            const existing = loadStoredCertificates();
+            const newCert = {
+                id: `cert-${Date.now()}`,
+                title,
+                issuer,
+                date,
+                credentialUrl,
+                image: imageDataUrl
+            };
+
+            const saved = saveStoredCertificates([...existing, newCert]);
+            if (!saved) {
+                certFormError.textContent = 'Penyimpanan browser penuh. Coba gunakan gambar berukuran lebih kecil.';
+                certFormError.classList.remove('hidden');
+                return;
+            }
+
+            certFormError.classList.add('hidden');
+            closeCertModal();
+            renderCertificates();
+        });
+
+        exportCertBtn?.addEventListener('click', async () => {
+            const stored = loadStoredCertificates();
+            try {
+                await navigator.clipboard.writeText(JSON.stringify(stored, null, 2));
+                if (exportCertLabel) {
+                    exportCertLabel.textContent = 'Data Tersalin!';
+                    setTimeout(() => {
+                        exportCertLabel.textContent = 'Salin Data Sertifikat';
+                    }, 2200);
+                }
+            } catch {
+                if (exportCertLabel) exportCertLabel.textContent = 'Gagal Menyalin';
+            }
+        });
+
+        renderCertificates();
     </script>
 </body>
 </html>
